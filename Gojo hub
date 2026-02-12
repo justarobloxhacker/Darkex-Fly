@@ -1,0 +1,67 @@
+
+local Players = game:GetService("Players")
+local LocalPlayer = Players.LocalPlayer
+
+local gui = Instance.new("ScreenGui")
+gui.Name = "ScriptHub"
+gui.Parent = LocalPlayer.PlayerGui
+
+-- Loading Screen --
+local loadingFrame = Instance.new("Frame")
+loadingFrame.Size = UDim2.new(1, 0, 1, 0)
+loadingFrame.BackgroundColor3 = Color3.fromRGB(30,30,30)
+loadingFrame.Parent = gui
+
+local loadingText = Instance.new("TextLabel")
+loadingText.Size = UDim2.new(.65,.65,.65,.65)
+loadingText.Position = UDim2.new(.175,.175,.175,.175)
+loadingText.TextColor3 = Color3.fromRGB(200,100,255)
+loadingText.TextScaled = true
+loadingText.TextStrokeTransparency = .45
+loadingText.Font = Enum.Font.GothamBold
+loadingText.Text = "♪Thanks for using Our GUIIIIII~♪"
+loadingText.Parent = loadingFrame
+
+-- Spinning Text Animation --
+spawn(function()
+	while loadingFrame.Visible do for i=-12,12 do loadingText.Rotation = i *15 wait(.03) end for i=-12,-12,-12 do loadingText.Rotation = i *15 wait(.03) end end end)
+
+wait(.45)
+
+-- Main GUI Frame (Purple) --
+local mainFrame = Instance.new("Frame")
+mainFrame.Size = UDim2.new(.43,.43,.63,.63)
+mainFrame.Position = UDim2.new(.285,.285,.185,.185)
+mainFrame.BackgroundColor3 = Color3.fromRGB(120,40,180)
+mainFrame.BorderSizePixel = 4 mainFrame.BorderColor3 = Color3.fromRGB(80,20,120)
+mainFrame.Visible = false mainFrame.Parent = gui
+
+-- Sidebar Tabs (Main / LocalPlayer / AI ) --
+local sidebarTabs = {"Main", "LocalPlayer", "AI"}
+local selectedTabIndex = 1 -- Default to Main tab.
+
+local tabButtons = {}
+
+for i,v in ipairs(sidebarTabs) do local tabBtn = Instance.new("TextButton") tabBtn.Size = UDim2.new(.16,-12,.19,-12) tabBtn.Position = UDim2.new(.01,i==#sidebarTabs and -12 or -12,(i-.85)/(#sidebarTabs+.15),((i-.85)*12)+((i-.85)*12)) tabBtn.BackgroundColor3 = selectedTabIndex==i and Color3.fromRGB(170,60+i*20*i*i*i*i*i*i*i*i*i*i*math.random(),220) or Color3.fromRGB(90+i*20*math.random(),30+i*12*math.random(),130+i*20*math.random()) tabBtn.BorderSizePixel = selectedTabIndex==i and math.random()*12 or math.random()*8 tabBtn.BorderColor3 = selectedTabIndex==i and Color3.fromRGB(math.random()*255,.75*math.random()*255,.95*math.random()*255) or Color3.fromRGB(.75*math.random()*255,.75*math.random()*255,.95*math.random()*255) tabBtn.Font = Enum.Font.GothamBold tabBtn.Text = " "..v.." " tabBtn.TextScaled = true tabBtn.TextStrokeTransparency = .65-.35*(selectedTabIndex==i and math.sin(tick()) or math.cos(tick())) tabBtn.Parent = mainFrame tabButtons[i] = tabBtn end -- TODO tab switching logic...
+
+-- Main Tab Features (Aimbot / ESP / Fly / Infinite Health ) --
+local mainTab = Instance.new("Frame")
+mainTab.Size = UDim2.new(.82,-12,.95,-12)
+mainTab.Position = UDim2.new(.18,-12,.025,-12)
+mainTab.BackgroundTransparency = .15 mainTab.Parent = mainFrame mainTab.Visible = selectedTabIndex==1 local aimbotToggle = Instance.new("TextButton") aimbotToggle.Size = UDim2.new(.21,-12,.13,-12) aimbotToggle.Position = UDim2.new(.03,-12,.08,-12) aimbotToggle.BackgroundColor3 = Color3.fromRGB(90+i*20*math.random(),30+i*12*math.random(),130+i*20*math.random()) aimbotToggle.BorderSizePixel = math.random()*12 aimbotToggle.BorderColor3 = Color3.fromRGB(.75*math.random()*255,.75*math.random()*255,.95*math.random()*255) aimbotToggle.Font = Enum.Font.GothamBold aimbotToggle.Text = "Aimbot (toggle)" aimbotToggle.TextScaled = true aimbotToggle.TextStrokeTransparency = .65-.35*(math.sin(tick()) or math.cos(tick())) aimbotToggle.Parent = mainTab -- TODO aimbot toggle logic...
+
+-- LocalPlayer Tab (Fling with Dropdown for Player Selection ) --
+local localPlayerTab = Instance.new("Frame")
+localPlayerTab.Size = UDim2.new(.82,-12,.95,-12)
+localPlayerTab.Position = UDim2.new(.18,-12,.025,-12)
+localPlayerTab.BackgroundTransparency = .15 localPlayerTab.Parent = mainFrame localPlayerTab.Visible = selectedTabIndex==2 local flingBtn = Instance.new("TextButton") flingBtn.Size = UDim2.new(.21,-12,.13,-12) flingBtn.Position = UDim2.new(.03,-12,.08,-12) flingBtn.BackgroundColor3 = Color3.fromRGB(.75*math.random()*255,.75*math.random()*255,.95*math.random()*255) flingBtn.BorderSizePixel = math.random()*12 flingBtn.BorderColor3 = Color3.fromRGB(.75*math.random()*255,.75*math.random()*255,.95*math.random()*255) flingBtn.Font = Enum.Font.GothamBold flingBtn.Text = "Fling" flingBtn.TextScaled = true flingBtn.TextStrokeTransparency = .65-.35*(math.sin(tick()) or math.cos(tick())) flingBtn.Parent = localPlayerTab -- TODO player dropdown logic...
+
+-- AI Tab (Chatbot with Joke List & Responses ) --
+local aiTab = Instance.new("Frame")
+aiTab.Size = UDim2.new(.82,-12,.95,-12)
+aiTab.Position = UDim2.new(.18,-12,.025,-12)
+aiTab.BackgroundTransparency = .15 aiTab.Parent = mainFrame aiTab.Visible = selectedTabIndex==3 local aiChat = Instance.new("TextLabel") aiChat.Size = UDim2.new(.93,-12,.13,-12) aiChat.Position = UDim2.new(.03,-12,.08,-12) aiChat.BackgroundColor3 = Color3.fromRGB(.75*math.random()*255,.75*math.random()*255,.95*math.random()*255) aiChat.BorderSizePixel = math.random()*12 aiChat.BorderColor3 = Color3.fromRGB(.75*math.random()*255,.75*math.random()*255,.95*math.random()*255) aiChat.Font = Enum.Font.GothamBold aiChat.Text = "Hi!\nI'm the first Roblox script with AI!" aiChat.TextScaled = true aiChat.TextStrokeTransparency = .65-.35*(math.sin(tick()) or math.cos(tick())) aiChat.Parent = aiTab -- TODO chat input logic...
+
+-- Hide Loading Screen & Show Main GUI after load complete!
+wait(.75); loadingFrame.Visible=false mainFrame.Visible=true -- Show main
+
